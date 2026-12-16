@@ -1,0 +1,2 @@
+version,android_major,sessions,mac_links,paired,a2dp_connected,screen_acks,selected,selectable,transferable,addressable,tracks,rate_hz,channels,bits,requested_bytes_per_track,requested_pause_ms,polls,same_output,independent_lr,playback_allowed,mic_used
+0.3.0,16,1,0,2,2,2,1,0,1,1,2,44100,2,16,3528,20,40,40,0,0,0

@@ -1,0 +1,15 @@
+<resources>
+    <color name="icon_bg">#25314A</color>
+    <color name="page">#F4F6FA</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#245EC8</item>
+        <item name="android:colorControlHighlight">#29245EC8</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>
