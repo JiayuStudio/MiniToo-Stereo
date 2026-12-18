@@ -1,25 +1,32 @@
-# 构建与复测 0.3.0
+# 构建与复测
+
+Android 0.4.5 的源码标签为 `android-v0.4.5`。本版使用构建号 20。下文的 v0.3.0 下载和复测记录对应原始预览版。新版参见[Android 0.4.5](android-0.4.5.md)。
 
 [返回项目](../README.md) · [开发过程](development.md) · [实验数据](../data/README.md)
 
 ## 下载与完整性
 
-从 [v0.3.0 预览版](https://github.com/JiayuStudio/MiniToo-Stereo/releases/tag/v0.3.0) 下载对应安装包和 `SHA256SUMS.txt`。两个包都在同一目录时可以执行以下命令。只下载一个包时，用 `shasum -a 256 文件名` 与清单中同名文件对照。
+把各版本的文件放在各自目录，校验清单均为 `SHA256SUMS.txt`。下载同版清单中的全部文件后，可执行下方命令。只下载一个包时，用 `shasum -a 256 文件名` 与清单中的同名项对照。
+
+- Android 0.4.5 · build 20，APK 和源码压缩包。[下载与校验](https://github.com/JiayuStudio/MiniToo-Stereo/releases/tag/android-v0.4.5)
+- macOS 0.3.0 · build 14，DMG 和历史 Android 0.3.0 APK。[下载与校验](https://github.com/JiayuStudio/MiniToo-Stereo/releases/tag/v0.3.0)
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-Mac 下载包为 arm64，使用本地临时签名，未经 Apple 公证。macOS 可能阻止首次打开。请自行核对来源与校验值，也可以从源码构建。Android 包使用项目测试证书。签名材料未公开。两端版本均为 0.3.0，构建号 14，应用标识为 `studio.jiayu.minitoo.stereopair`。
+Mac 下载包为 arm64，使用本地临时签名，未经 Apple 公证。macOS 可能阻止首次打开。请自行核对来源与校验值，也可以从源码构建。Android 包使用项目测试证书。签名材料未公开。两端的应用标识为 `studio.jiayu.minitoo.stereopair`。
 
 ## 获取对应源码
 
 ```sh
-git clone --depth 1 --branch v0.3.0 https://github.com/JiayuStudio/MiniToo-Stereo.git
+git clone --depth 1 --branch android-v0.4.5 https://github.com/JiayuStudio/MiniToo-Stereo.git
 cd MiniToo-Stereo
 ```
 
 ### macOS
+
+只复测原始发布时，将上面的标签换为 `v0.3.0`。
 
 需包含 macOS 14.2 或更新 SDK 的独立 Command Line Tools、Python 3 和系统打包工具。部署目标为 macOS 14.0。使用已有图标无需安装额外 Python 库。仅在重新绘制图标时需要 Pillow。
 
@@ -47,14 +54,15 @@ bash Android/build.sh --test
 bash Android/build.sh --debug
 ```
 
-第二条命令输出 `Android/dist/MiniTooStereo-0.3.0.apk`。每次使用新建的临时密钥，不能覆盖安装由其他密钥签名的同名 App。需要持续更新时，运行 `bash Android/build.sh --unsigned` 获取对齐后的未签名 APK，使用自己保管的固定密钥签名。
+第二条命令按清单版本输出 APK。切换到 `android-v0.4.5` 标签后，输出为 `Android/dist/MiniTooStereo-0.4.5.apk`。每次使用新建的临时密钥，不能覆盖安装由其他密钥签名的同名 App。需要持续更新时，运行 `bash Android/build.sh --unsigned` 获取对齐后的未签名 APK，使用自己保管的固定密钥签名。
 
-## 这次发布怎样验证
+## 发布验证
 
 | 项目 | 已检查 | 仍需更多验证 |
 | --- | --- | --- |
 | Mac | 独立目录编译、离线回归、DMG 校验、只读挂载、应用签名及文件逐项比对 | 公开包改为手动打开 GitHub 发布页。实物测量来自使用相同音频核心的本机 0.3.0，未在另一台 Mac 上全新安装或长期听审 |
-| Android | 从公开源码重建未签名包，七个程序与资源成员解压后与实机测试包逐字节相同。已验证 APK 签名和对齐 | StepX Neo 仅有一个可指定的音乐输出，未做双箱出声及麦克风测量 |
+| Android 0.4.5 | 通过 5 套离线测试。源码重建的 7 项程序与资源和签名 APK 逐项一致。Neo 安装包的 SHA-256 与发布包相同，三次单箱静音路由确认通过 | 双箱独立播放、校时与音乐听感待验 |
+| Android 0.3.0 | 从公开源码重建未签名包，七个程序与资源成员解压后与实机测试包逐字节相同。已验证 APK 签名和对齐 | StepX Neo 仅有一个可指定的音乐输出，未做双箱出声及麦克风测量 |
 
 编译时间、签名和磁盘映像元数据会变化，重新构建的整个安装文件未必得到同一个散列值。
 

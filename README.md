@@ -1,18 +1,18 @@
 # MiniToo 双箱立体声
 
-[StepX Neo 研究所](https://github.com/JiayuStudio/stepx-neo-lab/blob/main/sections/stepx-neo.md) · **0.3.0 公开预览版 · 仍有已知 Bug** · [MIT](LICENSE)
+[StepX Neo 研究所](https://github.com/JiayuStudio/stepx-neo-lab/blob/main/sections/stepx-neo.md) · **Mac 0.3.0 · Android 0.4.5 · 研究预览版，仍有已知 Bug** · [MIT](LICENSE)
 
 在 Mac 的声音菜单选一次「MiniToo 双箱立体声 蓝牙」，就能用音乐 App 和浏览器播放。两只 STEPX MiniToo 分别接收左、右声道，机身小屏显示各自的字母。
 
 ![两只 MiniToo 摆在 MacBook 两侧，左箱显示 L，右箱显示 R](docs/photos/pair.jpg)
 
-**[下载 Mac 版 DMG](https://github.com/JiayuStudio/MiniToo-Stereo/releases/download/v0.3.0/MiniToo-Stereo-0.3.0-macOS.dmg)**　·　**[下载 Android 实验版 APK](https://github.com/JiayuStudio/MiniToo-Stereo/releases/download/v0.3.0/MiniToo-Stereo-0.3.0-Android.apk)**　·　[SHA-256](https://github.com/JiayuStudio/MiniToo-Stereo/releases/download/v0.3.0/SHA256SUMS.txt)　·　[版本说明](https://github.com/JiayuStudio/MiniToo-Stereo/releases/tag/v0.3.0)
+**[下载 Mac 版 DMG](https://github.com/JiayuStudio/MiniToo-Stereo/releases/download/v0.3.0/MiniToo-Stereo-0.3.0-macOS.dmg)**　·　**[下载 Android 实验版 APK](https://github.com/JiayuStudio/MiniToo-Stereo/releases/download/android-v0.4.5/MiniToo-0.4.5.apk)**　·　[Mac 校验值](https://github.com/JiayuStudio/MiniToo-Stereo/releases/download/v0.3.0/SHA256SUMS.txt)　·　[Android 说明与校验值](https://github.com/JiayuStudio/MiniToo-Stereo/releases/tag/android-v0.4.5)
 
 | 平台 | 本版能做什么 | 测试前须知 |
 | --- | --- | --- |
 | Mac · Apple 芯片 · macOS 14 起 | 蓝牙选箱、系统立体声输出、音量联动、自动校时、L/R 和频谱 | 临时签名，未经 Apple 公证。系统音量模式与频谱需 14.2 或更新版本 |
-| StepX Neo · Android 16 实测 | 独立配对两只音箱，选择左右，两块小屏分别确认画面 | **这台 Neo 暂时不能双箱播放。** 测试时两条音轨都去了同一个音乐输出 |
-| 其他 Android · 10 起 | 可测试本机蓝牙路由。通过两路检查后才能试听或选择本地文件 | 尚无双路播放通过的机型记录。APK 使用项目测试签名 |
+| StepX Neo · Android 16 实测 | 配对、写入 L/R、切换系统音乐输出。提供本地文件单箱播放，听感待验 | **这台 Neo 暂时不能双箱播放。** 测试时两条音轨都去了同一个音乐输出 |
+| 其他 Android · 10 起 | 可测试本机蓝牙路由。一路时合并声道，两路时先验证实际输出 | 尚无双路播放通过的机型记录。APK 使用项目测试签名 |
 
 两端各自直连音箱，不需要另一台电脑或手机转发。**无需 root，无需给音箱刷固件。** 本版只开放蓝牙入口。
 
@@ -36,7 +36,9 @@
 
 允许「附近的设备」，在「手机蓝牙配对」中搜索或选择已配对音箱。Android 10 和 11 扫描蓝牙时还可能需要位置权限。在系统弹窗确认配对，给两只箱分别选左、右。切换主机之前，先让上一个播放器释放两只音箱。
 
-「本机双箱播放」会先检查两条静音音轨的实际去向。两路独立、稳定后才允许播放。若系统只给一路，App 会停在提示页。Android 版只处理应用内的试听和所选本地文件，不接管其他播放器。没有网络权限，麦克风只用于可选的本机校准。
+在「本机播放」里查看当前音箱。Neo 上可点「切换系统输出到右箱 R」或左箱 L，选择会影响手机的系统媒体输出。播放本地文件时，App 把左右声道合并送往当前音箱。其他播放器由手机系统直接播放。
+
+手机提供两路独立蓝牙音乐输出时，App 先用静音轨检查实际去向，再分配左右声道。麦克风仅用于可选的双路校时。Neo 此次测得独立输出 0/100。详见[安卓实验与实测数据](docs/android-0.4.5.md)。
 
 ## 还存在哪些问题
 
@@ -48,7 +50,7 @@
 ## 研究资料
 
 - [从 0.1.0 到 0.3.0 的开发过程与踩坑记录](docs/development.md)涵盖四通道聚合、单边音量、对表、声学校准和 Neo 路由。
-- [实验数据与字段说明](data/README.md)保留六份 CSV，区分听辨、实机读数与合成测试。公开数据省去了设备地址、配对信息和环境录音。
+- [实验数据与字段说明](data/README.md)保留八份 CSV，区分听辨、实机读数与合成测试。公开数据省去了设备地址、配对信息和环境录音。
 - [构建、验证与复测](docs/build.md) · [Mac 源码](Sources) · [Android 源码](Android) · [固件与第三方说明](NOTICE.md)
 
 遇到问题可在 [Issues](https://github.com/JiayuStudio/MiniToo-Stereo/issues) 留下系统版本、工作模式、重现步骤和实际结果。请遮住设备地址、账号及定位信息。

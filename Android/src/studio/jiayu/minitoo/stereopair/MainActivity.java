@@ -138,7 +138,7 @@ public final class MainActivity extends Activity {
         }
         ui.add(box,pair,0);
         LinearLayout actions=ui.row(false);
-        local=ui.action("本机双箱播放",CARD,BLUE,v->{
+        local=ui.action("本机播放",CARD,BLUE,v->{
             refresh();
             if(both() && !busy()) LocalPair.open(this,pick.get(0),pick.get(1));
         });
@@ -183,9 +183,9 @@ public final class MainActivity extends Activity {
                 if(d.getAddress().equalsIgnoreCase(pick.get(1)))present|=2;
             }
             outputReport.setText(new String[]{
-                "已配对，暂未检测到这两台音箱的音乐输出。",
-                "系统只提供左箱输出，右箱暂不可用。",
-                "系统只提供右箱输出，左箱暂不可用。",
+                "请先在系统蓝牙设置中连接两台音箱。",
+                "当前输出为左箱 L · 单箱播放",
+                "当前输出为右箱 R · 单箱播放",
                 "检测到两路音乐输出。播放前会核对实际声道。"
             }[present]);
         }catch(RuntimeException e){outputReport.setText("暂时无法读取蓝牙音乐输出");}

@@ -1,4 +1,4 @@
-"""Recompute selected results published with the 0.3.0 experiment."""
+"""Recompute selected results published with the MiniToo experiments."""
 from collections import Counter
 import csv
 from decimal import Decimal
@@ -22,10 +22,10 @@ def check(actual, expected):
 
 tables = {name: table(name) for name in (
     'listening', 'mac-controls', 'mac-acoustic', 'mac-calibration',
-    'synthetic', 'neo-routes'
+    'synthetic', 'neo-routes', 'neo-transfer', 'speaker-services'
 )}
 counts = [len(rows) for rows in tables.values()]
-check(counts, [16, 56, 23, 19, 19, 1])
+check(counts, [16, 56, 23, 19, 19, 1, 1, 1])
 print(f'{len(tables)} tables, {sum(counts)} rows')
 
 acoustic = tables['mac-acoustic']
@@ -54,3 +54,15 @@ check([int(neo[k]) for k in ('sessions', 'mac_links', 'screen_acks', 'polls',
                             'same_output', 'independent_lr', 'playback_allowed', 'mic_used')],
       [1, 0, 2, 40, 40, 0, 0, 0])
 print('Neo: 1 session, 40 polls, 0 independent stereo routes')
+
+transfer = tables['neo-transfer'][0]
+check([int(transfer[k]) for k in ('android_api', 'routes', 'selected', 'selectable', 'transferable',
+                                  'a2dpAfter', 'selectableAfter')], [36, 3, 1, 0, 2, 1, 0])
+check([int(transfer[k]) for k in ('samples', 'bothToNew', 'independent')], [100, 100, 0])
+print('Neo transfer: 100 observations, both tracks moved together, 0 independent routes')
+
+services = tables['speaker-services'][0]
+check([int(services[k]) for k in ('speakers', 'gattServicesEach', 'ascs', 'bass', 'pacs', 'cas', 'csis',
+                                   'serialRecordsEach', 'ae00Sdp', 'modeReplyPort1', 'modeReplyPort10')],
+      [2, 2, 0, 0, 0, 0, 0, 2, 0, 2, 0])
+print('Speakers: 2 checked, 2 mode replies on port 1, 0 on port 10')

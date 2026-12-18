@@ -1,6 +1,6 @@
 # MiniToo 双箱测试数据字典
 
-六张表按观察方法拆分。在仓库根目录运行 `python3 scripts/check-data.py` 可[复算关键结果](../scripts/check-data.py)。阅读背景和限制可回到[开发过程与实测](../docs/development.md)。
+八张表按观察方法拆分。在仓库根目录运行 `python3 scripts/check-data.py` 可[复算关键结果](../scripts/check-data.py)。阅读背景和限制可回到[开发过程与实测](../docs/development.md)。
 
 | 数据表 | 行数 | 一行代表什么 |
 | --- | ---: | --- |
@@ -10,6 +10,8 @@
 | [mac-calibration.csv](mac-calibration.csv) | 19 | 一次提交、测量、恢复或阶段汇总 |
 | [synthetic.csv](synthetic.csv) | 19 | 一个 Mac 合成场景或一组 Neo 合成测试 |
 | [neo-routes.csv](neo-routes.csv) | 1 | 一次 Neo 真机连接期间的路由检查汇总 |
+| [neo-transfer.csv](neo-transfer.csv) | 1 | Neo 切换目标后保留原音轨的测试汇总，见[方法及字段](../docs/android-0.4.5.md) |
+| [speaker-services.csv](speaker-services.csv) | 1 | 两只音箱的服务发现与只读应答汇总 |
 
 ## 共同约定
 
@@ -103,3 +105,11 @@
 | `playback_allowed`、`mic_used` | 是否允许进入双箱有声播放、是否使用麦克风，1 为是，0 为否 |
 
 这次 40 次轮询来自同一会话。表中记录了静音音轨运行时的系统路由，没有双箱实际发声、听感或延迟结论。
+
+
+<a id="speaker-services"></a>
+## [speaker-services.csv](speaker-services.csv)　可见服务与应答
+
+- `speakers` 为样本中的音箱数。`gattServicesEach` 是 Neo 在每只音箱上发现的 GATT 服务数。`ascs`、`bass`、`pacs`、`cas`、`csis` 分别统计发现对应服务的音箱数。
+- `serialRecordsEach` 为 Mac 在每只音箱上读取的 `JL_SPP` 服务记录数。`ae00Sdp` 统计经典蓝牙服务记录中匹配 `0xAE00` 的音箱数。
+- `modeReplyPort1` 和 `modeReplyPort10` 分别统计对应串口上收到 `0x13` 蓝牙模式有效答复的音箱数。每个端口分别连接，等待 450 ms，再发只读请求并观察 800 ms。0 只表示本次窗口内的结果。上述检查均在音乐播放实验之外进行。

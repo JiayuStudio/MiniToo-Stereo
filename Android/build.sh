@@ -39,6 +39,11 @@ if [[ "$mode" != test ]]; then
 fi
 
 cd "$root/Android"
+version=$(python3 - <<'PYVERSION'
+import xml.etree.ElementTree as ET
+print(ET.parse('AndroidManifest.xml').getroot().attrib['{http://schemas.android.com/apk/res/android}versionName'])
+PYVERSION
+)
 src=src/studio/jiayu/minitoo/stereopair
 package=studio.jiayu.minitoo.stereopair
 python3 tools/artwork.py
@@ -53,11 +58,11 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM HUP
 mkdir -p "$stage/test"
-suites=(PairingTests PairClockTests StereoDelayTests AcousticsTests)
+suites=(PairingTests PairClockTests StereoDelayTests AcousticsTests OutputTests)
 cases=()
 for suite in "${suites[@]}"; do cases+=("tests/$suite.java"); done
 javac --release 17 -encoding UTF-8 -d "$stage/test" \
-    "$src"/{PanelProtocol,PairSelection,PairClock,LocalPcm,StereoDelay,Acoustics}.java \
+    "$src"/{PanelProtocol,PairSelection,PairClock,LocalPcm,StereoDelay,Acoustics,OutputChoice}.java \
     "${cases[@]}"
 for suite in "${suites[@]}"; do java -ea -classpath "$stage/test" "$package.$suite"; done
 if [[ "$mode" == test ]]; then exit 0; fi
@@ -83,7 +88,7 @@ with zipfile.ZipFile(stage / "res.apk", "a") as archive:
 PY
 "$tools/zipalign" -p -f 4 "$stage/res.apk" "$stage/aligned.apk"
 artifact="$stage/aligned.apk"
-out=dist/MiniTooStereo-0.3.0-unsigned.apk
+out="dist/MiniTooStereo-$version-unsigned.apk"
 if [[ "$mode" == debug ]]; then
     # A temporary key makes the APK installable without sharing any credentials.
     pass="$stage/test.pass"
@@ -96,7 +101,7 @@ if [[ "$mode" == debug ]]; then
     "$tools/apksigner" sign --ks "$store" --ks-key-alias androiddebugkey \
         --ks-pass "file:$pass" --v4-signing-enabled false --out "$artifact" "$stage/aligned.apk"
     "$tools/apksigner" verify --verbose "$artifact"
-    out=dist/MiniTooStereo-0.3.0.apk
+    out="dist/MiniTooStereo-$version.apk"
 fi
 "$tools/zipalign" -c -p 4 "$artifact"
 "$tools/aapt2" dump permissions "$artifact" > "$stage/permissions.txt"

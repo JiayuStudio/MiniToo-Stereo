@@ -30,6 +30,19 @@ public final class LocalPcm {
 
     interface Sink { void send(byte[] frame) throws IOException; }
 
+    static void mixMono(byte[] stereo, byte[] mono) {
+        if (stereo == null || stereo.length != 3528 || mono == null || mono.length != 1764)
+            throw new IllegalArgumentException("单声道混合格式无效");
+        for (int frame = 0; frame < 882; frame++) {
+            int at = frame * 4;
+            int left = (short) ((stereo[at] & 255) | (stereo[at + 1] << 8));
+            int right = (short) ((stereo[at + 2] & 255) | (stereo[at + 3] << 8));
+            int sample = Math.round((left + right) / 2.0f);
+            mono[frame * 2] = (byte) sample;
+            mono[frame * 2 + 1] = (byte) (sample >> 8);
+        }
+    }
+
     /** Retains fractional phase across decoder buffers. Output is always 44.1 kHz interleaved stereo. */
     static final class Converter {
         private final int rate;
