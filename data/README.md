@@ -113,3 +113,4 @@
 - `speakers` 为样本中的音箱数。`gattServicesEach` 是 Neo 在每只音箱上发现的 GATT 服务数。`ascs`、`bass`、`pacs`、`cas`、`csis` 分别统计发现对应服务的音箱数。
 - `serialRecordsEach` 为 Mac 在每只音箱上读取的 `JL_SPP` 服务记录数。`ae00Sdp` 统计经典蓝牙服务记录中匹配 `0xAE00` 的音箱数。
 - `modeReplyPort1` 和 `modeReplyPort10` 分别统计对应串口上收到 `0x13` 蓝牙模式有效答复的音箱数。每个端口分别连接，等待 450 ms，再发只读请求并观察 800 ms。0 只表示本次窗口内的结果。上述检查均在音乐播放实验之外进行。
+- `versionRounds` 是只读版本查询轮数，`versionReplies` 是两轮合计通过校验的应答数。`reportedVersion` 记录四次均相同的产品版本，`hardwareFamily` 取版本号整除 1000 的结果。此项在 Android 0.4.5 发布后由 Mac 蓝牙控制通道补测。[查询方法](../docs/android-0.4.5.md#version-query)

@@ -66,3 +66,10 @@ check([int(services[k]) for k in ('speakers', 'gattServicesEach', 'ascs', 'bass'
                                    'serialRecordsEach', 'ae00Sdp', 'modeReplyPort1', 'modeReplyPort10')],
       [2, 2, 0, 0, 0, 0, 0, 2, 0, 2, 0])
 print('Speakers: 2 checked, 2 mode replies on port 1, 0 on port 10')
+
+rounds, replies, version, family = (int(services[k]) for k in (
+    'versionRounds', 'versionReplies', 'reportedVersion', 'hardwareFamily'))
+check([rounds, replies, version, family], [2, 4, 343011, 343])
+check(replies, rounds * int(services['speakers']))
+check(version // 1000, family)
+print(f'MiniToo firmware: {replies} matching replies, version {version}, family {family}')

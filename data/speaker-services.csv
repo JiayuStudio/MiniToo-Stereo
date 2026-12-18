@@ -1,2 +1,2 @@
-speakers,gattServicesEach,ascs,bass,pacs,cas,csis,serialRecordsEach,ae00Sdp,modeReplyPort1,modeReplyPort10
-2,2,0,0,0,0,0,2,0,2,0
+speakers,gattServicesEach,ascs,bass,pacs,cas,csis,serialRecordsEach,ae00Sdp,modeReplyPort1,modeReplyPort10,versionRounds,versionReplies,reportedVersion,hardwareFamily
+2,2,0,0,0,0,0,2,0,2,0,2,4,343011,343
