@@ -56,3 +56,9 @@
 遇到问题可在 [Issues](https://github.com/JiayuStudio/MiniToo-Stereo/issues) 留下系统版本、工作模式、重现步骤和实际结果。请遮住设备地址、账号及定位信息。
 
 © 2026 JIAYU STUDIO · 项目原创建作采用 [MIT 许可](LICENSE)。独立研究项目，产品名称和商标归各自权利人所有。
+
+## 后续版本许可 / License for future releases
+
+自下一正式版本起，JIAYU STUDIO 拥有且有权授权的原创部分，默认采用 [MIT + NO CLAUDE License（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/main/LICENSE)。实际适用范围以各版本随附的许可文件和权利声明为准。此前已发布版本的许可不变，第三方材料继续适用各自的许可。本公告本身不改变当前版本的许可。
+
+Starting with the next formal release, original material that JIAYU STUDIO owns and is authorized to license will default to [MITNC-1.0](https://github.com/the-shop/mitnc/blob/main/LICENSE). The license and notices shipped with each release define its scope. Prior releases and third-party material retain their existing licenses. This notice does not relicense the current version.
